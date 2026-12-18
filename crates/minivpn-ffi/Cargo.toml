@@ -1,0 +1,29 @@
+[package]
+name = "minivpn-ffi"
+version = "0.1.0"
+edition = "2021"
+description = "JNI and C ABI facade over ike, esp and eap-mschapv2 (libminivpn_ffi.so for Android)"
+
+[lib]
+name = "minivpn_ffi"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ike = { git = "https://github.com/udonetsm/minivpn-core" }
+# The dependency tree shows no cargo features on esp; the spec's
+# features = ["aes-gcm", "aes-cbc"] are not needed unless esp declares them.
+esp = { git = "https://github.com/udonetsm/minivpn-core" }
+eap-mschapv2 = { git = "https://github.com/udonetsm/minivpn-core" }
+jni = "0.21"
+
+# Workspace root:
+#
+# [workspace]
+# members = [..., "crates/minivpn-ffi"]
+#
+# [profile.release]
+# opt-level = 3
+# lto = true
+# codegen-units = 1
+# panic = "unwind"   # entry points use catch_unwind; "abort" would kill the app
+# strip = "symbols"
